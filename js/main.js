@@ -118,6 +118,23 @@
             etat((i + 1) % 3);
         }, dire[i][2]));
     }
+    [].forEach.call(tr, function (li, i) {
+        li.setAttribute('role', 'button');
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', 'Voir : ' + li.textContent.trim());
+        function choisir() {
+            if (fige)
+                document.getElementById('pause').click();
+            etat(i);
+        }
+        li.addEventListener('click', choisir);
+        li.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault();
+                choisir();
+            }
+        });
+    });
     if (!calme)
         etat(0);
     document.getElementById('pause').onclick = function () {
@@ -208,11 +225,30 @@
             o && o.disconnect();
         }
     }, .55);
-    // barre du bas
-    var bas = D.getElementById('bas'), dh = true, df = false, dp = false;
-    function bb() {
-        bas.classList.toggle('la', !dh && !df && !dp);
+    // comparateur : l'étiquette du côté presque fermé s'efface
+    var cmpIn = D.querySelector('.cmp input');
+    if (cmpIn) {
+        var etG = D.querySelector('.et.g'), etD = D.querySelector('.et.d');
+        cmpIn.addEventListener('input', function () {
+            var v = +cmpIn.value;
+            etG.style.opacity = v < 18 ? '0' : '1';
+            etD.style.opacity = v > 82 ? '0' : '1';
+        });
     }
+    // barre du bas
+    var bas = D.getElementById('bas'), dh = true, df = false, dp = false, ds = false, ly = 0;
+    function bb() {
+        bas.classList.toggle('la', !dh && !df && !dp && !ds);
+    }
+    addEventListener('scroll', function () {
+        var y = scrollY;
+        if (y > ly + 10 && y > 700)
+            ds = true;
+        else if (y < ly - 10)
+            ds = false;
+        ly = y;
+        bb();
+    }, { passive: true });
     vu(h, function (v) {
         dh = v;
         bb();

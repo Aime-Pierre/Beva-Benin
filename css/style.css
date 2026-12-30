@@ -2063,3 +2063,146 @@ html {
     padding-right:max(var(--m),calc((100vw - 1500px)/2));
   }
 }
+
+/* ===== priorité mobile, 2026-12-30 ===== */
+.et {
+  transition:opacity .2s ease;
+}
+.legal {
+  margin-top:18px;
+  font-size:16px;
+}
+.legal a {
+  display:inline-block;
+  padding:10px 2px;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+@media (max-width:699px) {
+  /* premier écran plus compact : le bouton reste visible sur les téléphones courts */
+  h1 {
+    font-size:clamp(50px,15.6vw,68px);
+  }
+  h2 {
+    font-size:clamp(44px,13vw,64px);
+  }
+  .trois li {
+    font-size:15.5px;
+    padding-top:9px;
+    padding-bottom:7px;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ou {
+    font-size:15.5px;
+  }
+  .act .btn {
+    min-height:52px;
+  }
+  /* cours et langues : une seule colonne, cartes horizontales lisibles */
+  .duo {
+    grid-template-columns:1fr;
+  }
+  .cote,.cote:first-child,.cote:last-child {
+    padding:26px var(--m) 30px;
+  }
+  .cote h3 {
+    font-size:38px;
+  }
+  .cartes {
+    gap:20px;
+  }
+  .cote .c {
+    display:grid;
+    grid-template-columns:112px 1fr;
+    column-gap:16px;
+    align-items:start;
+    padding:12px;
+    margin:-12px;
+  }
+  .cote .im,.la2 .im {
+    grid-row:1/4;
+    width:112px;
+    aspect-ratio:4/5;
+    min-height:0;
+  }
+  .cote .c b {
+    font-size:30px;
+    margin-top:2px;
+    min-height:0;
+  }
+  .cote .tx {
+    font-size:16.5px;
+    line-height:1.4;
+  }
+  .ok {
+    padding-top:10px;
+  }
+  .parle .leg,.parle li {
+    font-size:16.5px;
+    line-height:1.45;
+  }
+  /* affiches du voisin : défilement horizontal, texte lisible */
+  .trio {
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    gap:12px;
+    margin-left:calc(-1 * var(--m));
+    margin-right:calc(-1 * var(--m));
+    padding:0 var(--m) 8px;
+    scrollbar-width:none;
+  }
+  .trio::-webkit-scrollbar {
+    display:none;
+  }
+  .trio img {
+    flex:0 0 72%;
+    scroll-snap-align:start;
+  }
+  /* calculateur : le total juste après les cases, avant les idées de packs */
+  .caisse {
+    display:flex;
+    flex-direction:column;
+  }
+  .caisse>div:first-child {
+    display:contents;
+  }
+  .caisse fieldset {
+    order:1;
+  }
+  .caisse .total {
+    order:2;
+  }
+  .caisse .idees {
+    order:3;
+    margin-top:22px;
+  }
+  /* barre du bas et fin de page : rien de caché dessous */
+  main {
+    padding-bottom:84px;
+  }
+  .bas-ecran {
+    padding-top:8px;
+    padding-bottom:calc(8px + env(safe-area-inset-bottom));
+  }
+  .bas-ecran .btn {
+    min-height:48px;
+  }
+  /* liens et tableau : cibles tactiles et lecture */
+  .fin10 address a,.quest a {
+    display:inline-block;
+    padding:10px 2px;
+  }
+  table th,table td {
+    font-size:15.5px;
+    padding:10px 8px;
+  }
+  .lire li {
+    font-size:16.5px;
+  }
+  .et {
+    font-size:14.5px;
+    padding:5px 9px;
+  }
+}
