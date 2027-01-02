@@ -302,7 +302,7 @@
             return i !== 'en' && i !== 'ja';
         }), L = ['2 séances de 2 heures par semaine' + (n > 1 ? ', pour chaque cours' : '')];
         if (ia)
-            L.push('Claude Code pendant 3 mois', "Le système d'apprentissage BEVA, étape par étape", 'Un projet final, avec BEVA jusqu\'au bout', "L'école pour travailler entre les cours, pendant les heures d'ouverture");
+            L.push('Claude Code pendant 3 mois', "Le système d'apprentissage BEVA, étape par étape", 'Projet final accompagné : ta première proposition à un vrai commerce, ou les créations de ta propre marque', "L'école pour travailler entre les cours, pendant les heures d'ouverture");
         if (a.indexOf('en') >= 0)
             L.push("L'English Club, chaque semaine");
         if (a.indexOf('ja') >= 0)

@@ -2206,3 +2206,52 @@ html {
     padding:5px 9px;
   }
 }
+
+/* ===== bande objectif : première proposition, 2026-12-30 ===== */
+.objectif {
+  background:var(--ivoire);
+  color:var(--nuit);
+  padding:44px var(--m) 40px;
+}
+.objectif h2 {
+  font-size:clamp(38px,11vw,84px);
+  max-width:16em;
+}
+.objectif ol {
+  list-style:none;
+  display:grid;
+  gap:14px;
+  margin-top:26px;
+}
+.objectif li {
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  font-size:18px;
+  font-weight:700;
+  line-height:1.3;
+}
+.objectif li b {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--nuit);
+  color:var(--or);
+  font:800 22px BC,Impact,sans-serif;
+  transform:translateY(8px);
+}
+.objectif p {
+  margin-top:22px;
+  font-size:17px;
+  max-width:34em;
+}
+@media (min-width:900px) {
+  .objectif ol {
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+    max-width:1100px;
+  }
+}
