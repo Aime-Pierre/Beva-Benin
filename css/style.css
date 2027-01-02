@@ -2212,6 +2212,7 @@ html {
   background:var(--ivoire);
   color:var(--nuit);
   padding:44px var(--m) 40px;
+  border-bottom:6px solid var(--or);
 }
 .objectif h2 {
   font-size:clamp(38px,11vw,84px);
